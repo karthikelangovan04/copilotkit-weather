@@ -1,7 +1,19 @@
+/* Override CopilotKit CSS variables - must come after CopilotKit styles */
+html:root {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --muted: #94a3b8;
+  --muted-foreground: #cbd5e1;
+  --accent: #38bdf8;
+  --card: #1e293b;
+  --card-foreground: #e2e8f0;
+}
+
 :root {
   --background: #0f172a;
   --foreground: #f8fafc;
   --muted: #94a3b8;
+  --muted-foreground: #cbd5e1;
   --accent: #38bdf8;
   --card: #1e293b;
   --card-foreground: #e2e8f0;
@@ -18,9 +30,201 @@ body {
   max-width: 100vw;
   overflow-x: hidden;
   font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  background: var(--background);
-  color: var(--foreground);
+  background: #0f172a !important;
+  color: #f8fafc !important;
   min-height: 100vh;
+}
+
+main {
+  overflow: visible;
+}
+
+/* Ensure main content text is visible */
+body main h1,
+main h1 {
+  color: #f8fafc !important;
+  overflow: visible !important;
+  padding-top: 0.5rem !important;
+}
+
+body main p,
+main p {
+  color: #f8fafc !important;
+  opacity: 0.9 !important;
+}
+
+/* Override muted-foreground text (disclaimer text) */
+.text-muted-foreground,
+.text-xs.text-muted-foreground,
+[class*="text-muted"],
+[class*="muted-foreground"] {
+  color: #cbd5e1 !important;
+}
+
+/* Ensure input text is visible - general inputs */
+/* If input has white/light background, use dark text */
+input,
+input[type="text"],
+input[type="search"],
+textarea {
+  color: #1e293b !important;
+}
+
+/* If input has dark background, use light text */
+input[style*="background"][style*="dark"],
+input[style*="background-color"][style*="dark"],
+textarea[style*="background"][style*="dark"],
+textarea[style*="background-color"][style*="dark"] {
+  color: #f8fafc !important;
+}
+
+/* Ensure scrollbars are always visible in inputs */
+input::-webkit-scrollbar,
+textarea::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+  display: block !important;
+  visibility: visible !important;
+}
+
+input::-webkit-scrollbar-track,
+textarea::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1) !important;
+  border-radius: 4px !important;
+}
+
+input::-webkit-scrollbar-thumb,
+textarea::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border-radius: 4px !important;
+}
+
+input::-webkit-scrollbar-thumb:hover,
+textarea::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Ensure placeholder text is visible but muted */
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 0.7 !important;
+}
+
+/* CopilotKit chat input specific overrides - comprehensive */
+/* Default: dark text for white backgrounds */
+[data-copilot-chat] input,
+[data-copilot-chat] textarea,
+.copilot-chat input,
+.copilot-chat textarea,
+[class*="copilot"] input,
+[class*="copilot"] textarea,
+[class*="CopilotChat"] input,
+[class*="CopilotChat"] textarea,
+[class*="CopilotSidebar"] input,
+[class*="CopilotSidebar"] textarea,
+div[class*="copilot"] input,
+div[class*="Copilot"] input,
+div[class*="copilot"] textarea,
+div[class*="Copilot"] textarea,
+section[class*="copilot"] input,
+section[class*="Copilot"] input,
+form[class*="copilot"] input,
+form[class*="Copilot"] input {
+  color: #1e293b !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(0, 0, 0, 0.3) rgba(0, 0, 0, 0.1) !important;
+}
+
+/* If CopilotKit input has dark background, use light text */
+[data-copilot-chat] input[style*="background-color: #"],
+[data-copilot-chat] input[style*="background: #"],
+[class*="copilot"] input[style*="background-color: #"],
+[class*="copilot"] input[style*="background: #"] {
+  color: #f8fafc !important;
+}
+
+/* Ensure scrollbars are visible in CopilotKit inputs */
+[data-copilot-chat] input::-webkit-scrollbar,
+[data-copilot-chat] textarea::-webkit-scrollbar,
+[class*="copilot"] input::-webkit-scrollbar,
+[class*="copilot"] textarea::-webkit-scrollbar,
+[class*="CopilotChat"] input::-webkit-scrollbar,
+[class*="CopilotChat"] textarea::-webkit-scrollbar,
+[class*="CopilotSidebar"] input::-webkit-scrollbar,
+[class*="CopilotSidebar"] textarea::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+[data-copilot-chat] input::-webkit-scrollbar-track,
+[data-copilot-chat] textarea::-webkit-scrollbar-track,
+[class*="copilot"] input::-webkit-scrollbar-track,
+[class*="copilot"] textarea::-webkit-scrollbar-track,
+[class*="CopilotChat"] input::-webkit-scrollbar-track,
+[class*="CopilotChat"] textarea::-webkit-scrollbar-track,
+[class*="CopilotSidebar"] input::-webkit-scrollbar-track,
+[class*="CopilotSidebar"] textarea::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1) !important;
+  border-radius: 4px !important;
+}
+
+[data-copilot-chat] input::-webkit-scrollbar-thumb,
+[data-copilot-chat] textarea::-webkit-scrollbar-thumb,
+[class*="copilot"] input::-webkit-scrollbar-thumb,
+[class*="copilot"] textarea::-webkit-scrollbar-thumb,
+[class*="CopilotChat"] input::-webkit-scrollbar-thumb,
+[class*="CopilotChat"] textarea::-webkit-scrollbar-thumb,
+[class*="CopilotSidebar"] input::-webkit-scrollbar-thumb,
+[class*="CopilotSidebar"] textarea::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border-radius: 4px !important;
+}
+
+[data-copilot-chat] input::-webkit-scrollbar-thumb:hover,
+[data-copilot-chat] textarea::-webkit-scrollbar-thumb:hover,
+[class*="copilot"] input::-webkit-scrollbar-thumb:hover,
+[class*="copilot"] textarea::-webkit-scrollbar-thumb:hover,
+[class*="CopilotChat"] input::-webkit-scrollbar-thumb:hover,
+[class*="CopilotChat"] textarea::-webkit-scrollbar-thumb:hover,
+[class*="CopilotSidebar"] input::-webkit-scrollbar-thumb:hover,
+[class*="CopilotSidebar"] textarea::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* CopilotKit placeholder text - darker for white backgrounds */
+[data-copilot-chat] input::placeholder,
+[data-copilot-chat] textarea::placeholder,
+.copilot-chat input::placeholder,
+.copilot-chat textarea::placeholder,
+[class*="copilot"] input::placeholder,
+[class*="copilot"] textarea::placeholder,
+[class*="CopilotChat"] input::placeholder,
+[class*="CopilotChat"] textarea::placeholder,
+[class*="CopilotSidebar"] input::placeholder,
+[class*="CopilotSidebar"] textarea::placeholder {
+  color: #64748b !important;
+  opacity: 0.8 !important;
+}
+
+/* Override inline styles that set white/invisible text on white backgrounds */
+[class*="copilot"] input[style*="color: white"],
+[class*="Copilot"] input[style*="color: white"],
+[class*="copilot"] input[style*="color:#fff"],
+[class*="Copilot"] input[style*="color:#fff"],
+[class*="copilot"] input[style*="color: #fff"],
+[class*="Copilot"] input[style*="color: #fff"],
+[class*="copilot"] textarea[style*="color: white"],
+[class*="Copilot"] textarea[style*="color: white"],
+[class*="copilot"] textarea[style*="color:#fff"],
+[class*="Copilot"] textarea[style*="color:#fff"],
+[class*="copilot"] textarea[style*="color: #fff"],
+[class*="Copilot"] textarea[style*="color: #fff"] {
+  color: #1e293b !important;
 }
 
 a {
